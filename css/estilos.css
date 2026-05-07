@@ -1,0 +1,394 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --rojo: #ff4048;
+    --gris: #f5f5f5;
+}
+
+body {
+    font-family: helvetica;
+    font-size: 16px;
+    line-height: 24px;
+    color: #333;
+}
+
+.ancho {
+    max-width: 1200px;
+    margin: auto;
+    /* border: 1px red solid; */
+}
+
+.margen {
+    padding: 15px;
+}
+
+.conte_cabezera {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    /* border: 1px green solid; */
+    width: 180px
+}
+
+.logo img {
+    width: 100%;
+    display: block;
+}
+
+.menu_nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.menu_movil {
+    display: none;
+}
+
+.menu_movil i {
+    color: var(--rojo);
+    font-size: 50px;
+}
+
+.menu_lista {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.menu_lista a {
+    color: black;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding-bottom: 5px;
+}
+
+.menu_lista a:hover {
+    border-bottom: 3px var(--rojo) solid;
+}
+
+.menu_lista_movil {
+    display: none;
+    background-color: var(--rojo)
+}
+
+.menu_lista_movil ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu_lista_movil li {
+    display: flex;
+    width: 100%;
+    border-bottom: 3px dotted #ccc;
+}
+
+.menu_lista_movil li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: all 0.5s ease;
+}
+
+.menu_lista_movil li a:hover {
+    color: yellow;
+}
+
+.rslides {
+    position: relative;
+    list-style: none;
+    overflow: hidden;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    height: 500px;
+}
+
+.rslides li {
+    position: absolute;
+    display: none;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+.rslides li:first-child {
+    position: relative;
+    display: block;
+    float: left;
+}
+
+.rslides img {
+    display: block;
+    height: auto;
+    float: left;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.contenedor_slide {
+    position: relative;
+}
+
+.filtro {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contenedor_texto_slide {
+    max-width: 1200px;
+    margin: auto;
+    width: 100px;
+    text-align: right;
+    width: 100%;
+    /* border: 1px yellow solid; */
+}
+
+.contenedor_texto_slide h2 {
+    font-size: 56px;
+    line-height: 66px;
+    color: var(--rojo);
+    width: 400px;
+    margin-left: auto;
+    margin-bottom: 20px;
+}
+
+.contenedor_texto_slide p {
+    width: 400px;
+    margin-left: auto;
+    color: black;
+    margin-bottom: 30px;
+}
+
+.btn_naranja {
+    padding: 20px 40px;
+    background-color: var(--rojo);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    display: inline-block;
+    transition: all 0.5s ease;
+}
+
+.btn_naranja:hover {
+    background-color: black;
+}
+
+.rslides_nav {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    text-decoration: none;
+    color: #444;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.rslides_nav.prev {
+    left: 20px;
+}
+
+.rslides_nav.next {
+    right: 20px;
+}
+
+.servicios {
+    padding: 70px 20px;
+}
+
+.titulo_seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titulo_seccion h2 {
+    font-size: 36px;
+    color: black;
+}
+
+.seccion_fichas {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ficha {
+    padding: 40px 25px;
+    text-align: center;
+    transition: all 0.5s ease;
+    flex: 1;
+}
+
+.ficha:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+}
+
+.icono {
+    width: 100px;
+    height: 100px;
+    border: 1px grey solid;
+    border-radius: 10%;
+    margin: auto;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.icono i {
+    font-size: 60px;
+    color: var(--rojo);
+}
+
+.texto_ficha h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.texto_ficha p {
+    color: grey;
+}
+
+.galeria {
+    padding: 80px 20px;
+    background-color: var(--gris);
+}
+
+.conte_galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "fotos texto";
+    gap: 40px;
+    align-items: center;
+}
+
+.fotos_galeria_grid {
+    grid-area: fotos;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.fotos_galeria_grid a {
+    overflow: hidden;
+    display: block;
+}
+
+.fotos_galeria_grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: all 0.5s ease;
+}
+
+.fotos_galeria_grid img:hover {
+    transform: scale(1.1);
+}
+
+.texto_galeria {
+    grid-area: texto;
+    text-align: left;
+}
+
+.texto_galeria h2 {
+    font-size: 45px;
+    line-height: 50px;
+    margin-bottom: 30px;
+}
+
+.texto_galeria h2 span {
+    color: var(--rojo);
+}
+
+.texto_galeria p {
+    color: #666;
+    margin-bottom: 35px;
+}
+.pie {
+    padding: 30px 20px;
+}
+
+.contenedor_pie {
+    margin: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px grey solid;
+}
+
+.texto_copirigth p {
+    color: black;
+    font-size: 16px;
+}
+
+.texto_copirigth span {
+    color: blue;
+}
+
+.redes_sociales {
+    display: flex;
+    gap: 20px;
+}
+
+.redes_sociales a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px var(--rojo) solid;
+    color: var(--rojo);
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+.redes_sociales a:hover {
+    background-color: var(--rojo);
+    color: var(--gris);
+}
+
+.btn_scroll {
+    width: 50px;
+    height: 50px;
+    background-color: var(--rojo);
+    color: white;
+    text-decoration: none;
+    position: fixed;
+    right: 100px;
+    bottom: 20px;
+    z-index: 30;
+    text-align: center;
+    line-height: 50px;
+    font-size: 22px;
+    transition: all 0.5s ease;
+    display: block;
+}
+
+.btn_scroll:hover {
+    background-color: black;
+}
